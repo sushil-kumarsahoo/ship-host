@@ -53,17 +53,17 @@ async function init() {
       const fullFilePath = path.join(distFolderPath, filePath);
       if (fs.lstatSync(fullFilePath).isDirectory()) continue;
 
-      const s3Key = filePath.replace(/\\/g, "/");
-      console.log("uploading", s3Key);
+      // const s3Key = filePath.replace(/\\/g, "/");
+      // console.log("uploading", s3Key);
 
       const command = new PutObjectCommand({
-        Bucket: process.env.BUCKET_NAME,
-        Key: `__outputs/${PROJECT_ID}/${s3Key}`,
+        Bucket:"vercel-clone-sush-406193643191-eu-north-1-an",
+        Key: `__outputs/${PROJECT_ID}/${filePath}`,
         Body: fs.createReadStream(fullFilePath),
         ContentType: mime.lookup(fullFilePath) || "application/octet-stream",
       });
       await s3Client.send(command);
-      console.log("uploaded", s3Key);
+      console.log("uploaded", fullFilePath);
     }
     console.log("Done...");
   });
