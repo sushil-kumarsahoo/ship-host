@@ -50,17 +50,20 @@ async function init() {
     });
 
     for (const filePath of distFolderContents) {
-      if (fs.lstatSync(filePath).isDirectory()) continue;
-      console.log("uploading", filePath);
+      const fullFilePath = path.join(distFolderPath, filePath);
+      if (fs.lstatSync(fullFilePath).isDirectory()) continue;
+
+      const s3Key = filePath.replace(/\\/g, "/");
+      console.log("uploading", s3Key);
 
       const command = new PutObjectCommand({
         Bucket: process.env.BUCKET_NAME,
-        Key: `__outputs/${PROJECT_ID}/${filePath}`,
-        Body: fs.createReadStream(filePath),
-        ContentType: mime.lookup(filePath),
+        Key: `__outputs/${PROJECT_ID}/${s3Key}`,
+        Body: fs.createReadStream(fullFilePath),
+        ContentType: mime.lookup(fullFilePath) || "application/octet-stream",
       });
       await s3Client.send(command);
-      console.log("uploaded", filePath);
+      console.log("uploaded", s3Key);
     }
     console.log("Done...");
   });
