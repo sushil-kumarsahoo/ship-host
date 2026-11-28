@@ -44,11 +44,11 @@ const config = {
 };
 
 app.post("/project", async (req, res) => {
-  const { gitURL } = req.body || {};
+  const { gitURL, slug } = req.body || {};
   if (!gitURL) {
     return res.status(400).json({ error: "gitURL is required in JSON body" });
   }
-  const projectSlug = generateSlug();
+  const projectSlug = slug ? slug : generateSlug();
 
   //spin up the container
   const command = new RunTaskCommand({
