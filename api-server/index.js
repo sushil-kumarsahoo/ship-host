@@ -3,16 +3,39 @@ dotenv.config();
 const express = require("express");
 const { generateSlug } = require("random-word-slugs");
 const { ECSClient, RunTaskCommand } = require("@aws-sdk/client-ecs");
+const { Server } = require("socket.io");
+const Redis = require("ioredis");
 
 const app = express();
 const PORT = 9000;
 app.use(express.json());
+
+const subscriber = new Redis(process.env.REDIS_URL);
+const io = new Server({
+  cors: {
+    origin: "*",
+  },
+});
+
+io.listen(9001);
+console.log("Socket server running on 9001");
+
+io.on("connection", (socket) => {
+  socket.on("subscribe", (channel) => {
+    socket.join(channel);
+    socket.emit("message", `Joined ${channel}`);
+  });
+});
+
+io.httpServer.on("error", (err) => console.error("Socket error:", err.message));
+subscriber.on("error", (err) => console.error("Redis error:", err.message));
+
 const ecsclient = new ECSClient({
-    credentials: {
-      accessKeyId: process.env.AWS_ACCESS_KEY,
-      secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
-    },
-    region:'eu-north-1'
+  credentials: {
+    accessKeyId: process.env.AWS_ACCESS_KEY,
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
+  },
+  region: "eu-north-1",
 });
 
 const config = {
@@ -25,9 +48,9 @@ app.post("/project", async (req, res) => {
   if (!gitURL) {
     return res.status(400).json({ error: "gitURL is required in JSON body" });
   }
-  const projectSlug = generateSlug()
+  const projectSlug = generateSlug();
 
-  //spin the container
+  //spin up the container
   const command = new RunTaskCommand({
     cluster: config.CLUSTER,
     taskDefinition: config.TASK,
@@ -52,14 +75,32 @@ app.post("/project", async (req, res) => {
             { name: "GIT_REPOSITORY_URL", value: gitURL },
             { name: "PROJECT_ID", value: projectSlug },
             { name: "AWS_ACCESS_KEY", value: process.env.AWS_ACCESS_KEY },
-            {name: "AWS_SECRET_ACCESS_KEY",value: process.env.AWS_SECRET_ACCESS_KEY},
+            {
+              name: "AWS_SECRET_ACCESS_KEY",
+              value: process.env.AWS_SECRET_ACCESS_KEY,
+            },
+            { name: "REDIS_URL", value: process.env.REDIS_URL },
           ],
         },
       ],
     },
   });
-  await ecsclient.send(command)
-  return res.json({ status: 'queued', data:{ projectSlug, url:`http://${projectSlug}.localhost:8000` }})
+  await ecsclient.send(command);
+  return res.json({
+    status: "queued",
+    data: { projectSlug, url: `http://${projectSlug}.localhost:8000` },
+  });
 });
+
+async function initRedisSubscribe() {
+  console.log("subscribed to logs...");
+
+  subscriber.psubscribe("logs:*");
+  subscriber.on("pmessage", (pattern, channel, message) => {
+    io.to(channel).emit("message", message);
+  });
+}
+
+initRedisSubscribe();
 
 app.listen(PORT, () => console.log(`API Server Running on ${PORT}`));
