@@ -23,4 +23,10 @@ proxy.on("proxyReq", (proxyReq, req, res) => {
   }
 });
 
-app.listen(PORT, () => console.log(`Reverse Proxy Running...${PORT}`));
+app.listen(PORT, (err) => {
+  if (err) {
+    console.error("Failed to start:", err.message);
+    process.exit(1);
+  }
+  console.log(`Reverse Proxy Running...${PORT}`);
+});
