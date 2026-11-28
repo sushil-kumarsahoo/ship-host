@@ -5,6 +5,9 @@ const path = require("path");
 const fs = require("fs");
 const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
 const mime = require("mime-types");
+const {Redis} = require('ioredis');
+
+const publisher = new Redis(process.env.REDIS_URL);
 
 const s3Client = new S3Client({
   region: "eu-north-1",
@@ -16,14 +19,21 @@ const s3Client = new S3Client({
 
 const PROJECT_ID = process.env.PROJECT_ID;
 
+function publishLog(log){
+  publisher.publish(`logs:${PROJECT_ID}`, JSON.stringify({ log }));
+}
+
 async function init() {
   console.log("Executinng script.js");
+  publishLog('Build started...')
   const outDirPath = path.join(__dirname, "output");
 
   const childEnv = { ...process.env };
   delete childEnv.AWS_ACCESS_KEY;
   delete childEnv.AWS_SECRET_ACCESS_KEY;
   delete childEnv.BUCKET_NAME;
+  delete childEnv.REDIS_URL;
+  delete childEnv.REDIS_URL;
 
   const p = exec(`cd ${outDirPath} && npm install && npm run build`, {
     env: childEnv,
@@ -31,30 +41,37 @@ async function init() {
 
   p.stdout.on("data", function (data) {
     console.log(data.toString());
+    publishLog(data.toString());
   });
 
   p.stderr.on("data", function (data) {
-    console.error(data.toString());
+    console.error('Error',data.toString());
+    publishLog(`error:${data.toString()}`);
   });
 
   p.on("close", async function (code) {
     if (code !== 0) {
       console.error(`Build failed with exit code ${code}`);
+      publishLog(`Build failed with exit code ${code}`);
+      await publisher.quit();
       process.exit(code);
     }
 
     console.log("Build Complete");
+    publishLog('Build complete');
     const distFolderPath = path.join(__dirname, "output", "dist");
     const distFolderContents = fs.readdirSync(distFolderPath, {
       recursive: true,
     });
-
+    
+    publishLog('Starting to upload');
     for (const filePath of distFolderContents) {
       const fullFilePath = path.join(distFolderPath, filePath);
       if (fs.lstatSync(fullFilePath).isDirectory()) continue;
 
-      // const s3Key = filePath.replace(/\\/g, "/");
-      // console.log("uploading", s3Key);
+      console.log('uploading', filePath);
+      publishLog(`uploading ${filePath}`);
+      
 
       const command = new PutObjectCommand({
         Bucket:"vercel-clone-sush-406193643191-eu-north-1-an",
@@ -64,7 +81,10 @@ async function init() {
       });
       await s3Client.send(command);
       console.log("uploaded", fullFilePath);
+      publishLog(`uploaded ${filePath}`)
     }
+    publishLog("Done");
+    await publisher.quit(); 
     console.log("Done...");
   });
 }
