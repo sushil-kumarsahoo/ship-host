@@ -5,10 +5,24 @@ const { generateSlug } = require("random-word-slugs");
 const { ECSClient, RunTaskCommand } = require("@aws-sdk/client-ecs");
 const { Server } = require("socket.io");
 const Redis = require("ioredis");
+const cors = require("cors");
+const cookieParser = require("cookie-parser");
+const prisma = require("./prismaClient");
+const authRoutes = require("./routes/auth");
+const { requireAuth } = require("./middleware/auth");
 
 const app = express();
 const PORT = 9000;
+
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL || "http://localhost:3000",
+    credentials: true,
+  })
+);
 app.use(express.json());
+app.use(cookieParser());
+app.use("/auth", authRoutes);
 
 const subscriber = new Redis(process.env.REDIS_URL);
 const io = new Server({
@@ -43,7 +57,9 @@ const config = {
   TASK: "arn:aws:ecs:eu-north-1:406193643191:task-definition/builder-task",
 };
 
-app.post("/project", async (req, res) => {
+
+
+app.post("/deploy", async (req, res) => {
   const { gitURL, slug } = req.body || {};
   if (!gitURL) {
     return res.status(400).json({ error: "gitURL is required in JSON body" });
