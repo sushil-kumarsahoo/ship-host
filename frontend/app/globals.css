@@ -13,3 +13,14 @@
     linear-gradient(to right, rgb(113 113 122 / 0.08) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(113 113 122 / 0.08) 1px, transparent 1px);
 }
+
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
