@@ -18,7 +18,7 @@ app.use(
   cors({
     origin: process.env.FRONTEND_URL || "http://localhost:3000",
     credentials: true,
-  })
+  }),
 );
 app.use(express.json());
 app.use(cookieParser());
@@ -57,14 +57,37 @@ const config = {
   TASK: "arn:aws:ecs:eu-north-1:406193643191:task-definition/builder-task",
 };
 
+app.get("/projects", requireAuth, async (req, res) => {
+  const projects = await prisma.project.findMany({
+    where: { userId: req.user.userId },
+    include: { deployements: { orderBy: { createdAt: "desc" }, take: 5 } },
+    orderBy: { createdAt: "desc" },
+  });
+  return res.json({ projects });
+});
 
-
-app.post("/deploy", async (req, res) => {
+app.post("/deploy", requireAuth, async (req, res) => {
   const { gitURL, slug } = req.body || {};
   if (!gitURL) {
     return res.status(400).json({ error: "gitURL is required in JSON body" });
   }
   const projectSlug = slug ? slug : generateSlug();
+
+  const project = await prisma.project.create({
+    data: {
+      userId: req.user.userId,
+      name: name || projectSlug,
+      gitUrl: gitURL,
+      subDomain: projectSlug,
+    },
+  });
+
+  const deployment = await prisma.deployment.create({
+    data: {
+      projectId: project.id,
+      status: "QUEUED",
+    },
+  });
 
   //spin up the container
   const command = new RunTaskCommand({
@@ -104,7 +127,12 @@ app.post("/deploy", async (req, res) => {
   await ecsclient.send(command);
   return res.json({
     status: "queued",
-    data: { projectSlug, url: `http://${projectSlug}.localhost:8000` },
+    data: {
+      projectId: project.id,
+      deploymentId: deployment.id,
+      projectSlug,
+      url: `http://${projectSlug}.localhost:8000`,
+    },
   });
 });
 
