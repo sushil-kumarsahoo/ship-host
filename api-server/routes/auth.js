@@ -3,7 +3,6 @@ const express = require("express");
 const jwt = require("jsonwebtoken");
 const prisma = require("../prismaClient");
 const { requireAuth } = require("../middleware/auth");
-const { error } = require("console");
 
 const router = express.Router();
 const API_BASE_URL = process.env.API_BASE_URL || "http://localhost:9000";

@@ -10,6 +10,7 @@ const cookieParser = require("cookie-parser");
 const prisma = require("./prismaClient");
 const authRoutes = require("./routes/auth");
 const { requireAuth } = require("./middleware/auth");
+const { z } = require("zod");
 
 const app = express();
 const PORT = 9000;
@@ -57,34 +58,58 @@ const config = {
   TASK: "arn:aws:ecs:eu-north-1:406193643191:task-definition/builder-task",
 };
 
-app.get("/projects", requireAuth, async (req, res) => {
-  const projects = await prisma.project.findMany({
-    where: { userId: req.user.userId },
-    include: { deployements: { orderBy: { createdAt: "desc" }, take: 5 } },
-    orderBy: { createdAt: "desc" },
+app.post("/project", requireAuth, async (req, res) => {
+  const schema = z.object({
+    name: z.string(),
+    gitURL: z.string(),
   });
-  return res.json({ projects });
-});
+  const safeParseResult = schema.safeParse(req.body);
+  if (!safeParseResult.success)
+    return res
+      .status(400)
+      .json({ error: "Invalid Data, Please Provide Valid gitUrl" });
 
-app.post("/deploy", requireAuth, async (req, res) => {
-  const { gitURL, slug } = req.body || {};
-  if (!gitURL) {
-    return res.status(400).json({ error: "gitURL is required in JSON body" });
-  }
-  const projectSlug = slug ? slug : generateSlug();
+  const { name, gitURL } = safeParseResult.data;
 
   const project = await prisma.project.create({
     data: {
+      name,
       userId: req.user.userId,
-      name: name || projectSlug,
       gitUrl: gitURL,
-      subDomain: projectSlug,
+      subDomain: generateSlug(),
+    },
+  });
+  return res.json({ status: "success", data: { project } });
+});
+
+app.post("/deploy", requireAuth, async (req, res) => {
+  const { projectId } = req.body || {};
+  if (!projectId) {
+    return res.status(400).json({ error: "projectId is required" });
+  }
+
+  const project = await prisma.project.findUnique({ where: { id: projectId } });
+
+  if (!project) return res.status(404).json({ error: "Project not found" });
+
+  //check if there any deployment in progress or queue
+  const activeDeployment = await prisma.deployment.findFirst({
+    where: {
+      projectId,
+      status: { in: ["QUEUED", "IN_PROGRESS"] },
     },
   });
 
+  if (activeDeployment) {
+    return res.status(409).json({
+      error: "A deployment is already queued or in progress for this project",
+      deployment: activeDeployment,
+    });
+  }
+
   const deployment = await prisma.deployment.create({
     data: {
-      projectId: project.id,
+      project: { connect: { id: projectId } },
       status: "QUEUED",
     },
   });
@@ -111,8 +136,9 @@ app.post("/deploy", requireAuth, async (req, res) => {
         {
           name: "builder-image",
           environment: [
-            { name: "GIT_REPOSITORY_URL", value: gitURL },
-            { name: "PROJECT_ID", value: projectSlug },
+            { name: "GIT_REPOSITORY_URL", value: project.gitUrl },
+            { name: "PROJECT_ID", value: project.subDomain },
+            { name: "DEPLOYMENT_ID", value: deployment.id },
             { name: "AWS_ACCESS_KEY", value: process.env.AWS_ACCESS_KEY },
             {
               name: "AWS_SECRET_ACCESS_KEY",
@@ -130,8 +156,8 @@ app.post("/deploy", requireAuth, async (req, res) => {
     data: {
       projectId: project.id,
       deploymentId: deployment.id,
-      projectSlug,
-      url: `http://${projectSlug}.localhost:8000`,
+      projectSlug: project.subDomain,
+      url: `http://${project.subDomain}.localhost:8000`,
     },
   });
 });
