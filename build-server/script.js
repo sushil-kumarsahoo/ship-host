@@ -18,6 +18,7 @@ const s3Client = new S3Client({
 });
 
 const PROJECT_ID = process.env.PROJECT_ID;
+const DEPLOYMENT_ID = process.env.DEPLOYMENT_ID;
 
 function publishLog(log){
   publisher.publish(`logs:${PROJECT_ID}`, JSON.stringify({ log }));
@@ -86,6 +87,7 @@ async function init() {
     publishLog("Done");
     await publisher.quit(); 
     console.log("Done...");
+    process.exit(0);
   });
 }
 
