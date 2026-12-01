@@ -21,7 +21,7 @@ const PROJECT_ID = process.env.PROJECT_ID;
 const DEPLOYMENT_ID = process.env.DEPLOYMENT_ID;
 
 function publishLog(log){
-  publisher.publish(`logs:${PROJECT_ID}`, JSON.stringify({ DEPLOYMENT_ID, log }));
+  return publisher.publish(`logs:${PROJECT_ID}`, JSON.stringify({ DEPLOYMENT_ID, log }));
 }
 
 async function init() {
@@ -53,7 +53,7 @@ async function init() {
   p.on("close", async function (code) {
     if (code !== 0) {
       console.error(`Build failed with exit code ${code}`);
-      publishLog(`Build failed with exit code ${code}`);
+      await publishLog(`Build failed with exit code ${code}`);
       await publisher.quit();
       process.exit(code);
     }
@@ -84,7 +84,7 @@ async function init() {
       console.log("uploaded", fullFilePath);
       publishLog(`uploaded ${filePath}`)
     }
-    publishLog("Done");
+    await publishLog("Done");
     await publisher.quit(); 
     console.log("Done...");
     process.exit(0);
