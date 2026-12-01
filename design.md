@@ -45,6 +45,6 @@ Simple blueprint of how the project is built and why each piece exists.
 
 ## 5. Next Small Tasks
 
-1. Update `frontend/app/login/page.tsx` (`router.replace("/dashboard")`) and add Dashboard links on `frontend/app/page.tsx`.
-2. Add `GET /deployments/:id/logs` + UI modal to view past logs from Postgres.
-3. Optional: Support `build/` and `out/` folders in `build-server/script.js` alongside `dist/`.
+1. Add `GET /deployments/:id/logs` + UI modal/drawer on `/dashboard` to view past build logs saved in Postgres.
+2. Optional: Support `build/` (Create React App) and `out/` (Next.js static export) in `build-server/script.js` alongside `dist/`.
+3. Optional: Replace static AWS keys in ECS `RunTaskCommand` overrides with an ECS IAM Task Role.

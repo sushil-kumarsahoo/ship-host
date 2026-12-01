@@ -28,3 +28,16 @@ Simple chronological history of why things were changed, fixed, or reverted.
 ### 6. Built & Fixed Dashboard (`2026-12-01`)
 - **Change**: Renamed `deployements` → `deployments` across Prisma, `api-server`, and `frontend`; replaced deprecated React 19 `FormEvent` with `SubmitEvent<HTMLFormElement>`; fixed `next/navigation` `useRouter` and `next/link` `Link` imports in `frontend/app/dashboard/page.tsx`.
 - **Why**: `next/router` crashes in App Router and `lucide-react`'s `Link` is an SVG icon rather than a route link.
+
+### 7. OAuth Redirect, Reusable Navbar/AuthCard & Lenis Scroll Fix (`2026-12-01` – `2026-12-02`)
+- **OAuth Redirect**: Updated `issueSession` in `api-server/routes/auth.js` to redirect to `${FRONTEND_URL}/dashboard` instead of `/` so users land directly on the dashboard after signing in.
+- **Reusable UI Components**: Extracted `Navbar.tsx`, `UserMenu.tsx` (round DP avatar dropdown replacing wide email text in navbar), `Footer.tsx` (`/` only), and `AuthCard.tsx` (shared by `/login` and new `/register` page).
+- **Lenis Scroll Fix**: Removed `h-full` from `<html>` in `frontend/app/layout.tsx` and imported `lenis/dist/lenis.css` in `frontend/components/Providers.tsx` because `h-full` locked `<html>` height to the viewport and blocked scrolling.
+
+### 8. Side-by-Side Build Terminal & `QUEUED` Status Race Condition Fix (`2026-12-02`)
+- **Side-by-Side Terminal UI (`frontend/app/dashboard/page.tsx`, `frontend/app/globals.css`)**:
+  - Removed `.bg-hairline-grid` from `/dashboard` for a cleaner light/dark workspace, and added `← Back to home` above **New Project**.
+  - Split `/dashboard` into a 2-column layout (`lg:grid-cols-12`: left Projects/Deploy cards, right sticky `Build Terminal` with hidden `.no-scrollbar`, `data-lenis-prevent`, line numbers, color-coded logs, blinking cursor, and `terminalRef` auto-scroll).
+- **Fixed `QUEUED` Status Race Condition (`api-server/index.js`, `build-server/script.js`)**:
+  - In `api-server/index.js` (`initRedisSubscribe`), moved `io.to(channel).emit(...)` **after** `await prisma.deployment.update(...)` so `loadProjects()` never reads stale `QUEUED` status when `"Done"` arrives.
+  - In `build-server/script.js`, returned the Redis Promise from `publishLog` and `await`ed `publishLog("Done")` and `publishLog("Build failed...")` before `publisher.quit()`.

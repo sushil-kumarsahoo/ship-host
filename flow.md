@@ -27,11 +27,12 @@ flowchart LR
 ## 2. Step-by-Step Flows (In Execution Order)
 
 ### Step 1: Login (`frontend` → `api-server` → `Postgres`)
-1. User clicks **Continue with GitHub** or **Google** in `frontend/app/login/page.tsx`.
+1. User clicks **Continue with GitHub** or **Google** in `frontend/components/AuthCard.tsx` (used by `/login` and `/register`).
 2. Browser goes to `api-server/routes/auth.js` (`GET /auth/github` or `/auth/google`), which sets a short-lived `oauth_state` cookie and redirects to GitHub/Google.
-3. Callback verifies `oauth_state`, fetches the user's verified email, upserts `User` in Postgres, sets a 7-day `httpOnly` `token` cookie, and redirects to `http://localhost:3000`.
+3. Callback verifies `oauth_state`, fetches the user's verified email, upserts `User` in Postgres, sets a 7-day `httpOnly` `token` cookie, and redirects directly to `${FRONTEND_URL}/dashboard` (`http://localhost:3000/dashboard`).
 4. `frontend/components/Providers.tsx` calls `useAuthStore.fetchUser()` → `GET /auth/me` (via `frontend/lib/api.ts`).
 5. Protected routes check `token` using `requireAuth` (`api-server/middleware/auth.js`).
+6. Authenticated users see `<UserMenu />` (round avatar dropdown in `Navbar.tsx`) across `/` and `/dashboard`.
 
 ### Step 2: Create & List Projects (`frontend` → `api-server` → `Postgres`)
 1. On `frontend/app/dashboard/page.tsx`, submitting **New Project** calls `POST /project` (`{ name, gitURL }`).
@@ -48,9 +49,9 @@ flowchart LR
 2. `build-server/script.js` removes secrets from `childEnv`, runs `npm install && npm run build`, and uploads `/home/app/output/dist/*` to S3 under `__outputs/<PROJECT_ID>/`.
 
 ### Step 5: Live Logs & Status Sync (`build-server` → `Redis` → `api-server` → `frontend`)
-1. `build-server/script.js` publishes `{ DEPLOYMENT_ID, log }` to Redis channel `logs:<PROJECT_ID>`.
-2. `frontend/app/dashboard/page.tsx` connects `createLogSocket()` (`frontend/lib/socket.ts` → port `9001`) and joins `logs:<PROJECT_ID>`.
-3. `api-server/index.js` (`initRedisSubscribe`) receives `pmessage` on `logs:*`, forwards it to Socket.IO, saves it to Postgres `Log`, and updates `Deployment.status` (`IN_PROGRESS` → `READY` / `FAIL`).
+1. `build-server/script.js` publishes `{ DEPLOYMENT_ID, log }` to Redis channel `logs:<PROJECT_ID>` (and `await`s `"Done"` / `"Build failed..."` before closing Redis).
+2. `api-server/index.js` (`initRedisSubscribe`) receives `pmessage` on `logs:*`, saves the log to Postgres `Log`, updates `Deployment.status` (`IN_PROGRESS` → `READY` / `FAIL`) **first**, and then emits `"message"` to Socket.IO room `logs:<PROJECT_ID>`.
+3. `frontend/app/dashboard/page.tsx` connects `createLogSocket()` (`frontend/lib/socket.ts` → port `9001`), streams lines into the sticky `Build Terminal` (auto-scrolling via `terminalRef`), and calls `loadProjects()` on `"Done"` / `"Build failed..."`.
 
 ### Step 6: Serve Live Website (`Browser` → `s3-reverse-proxy` → `AWS S3`)
 1. Browser opens `http://<subDomain>.localhost:8000`.
@@ -66,4 +67,4 @@ flowchart LR
 | **Database** | `api-server/prisma/schema.prisma`, `api-server/prismaClient.js` |
 | **Build Container** | `build-server/Dockerfile`, `build-server/main.sh`, `build-server/script.js` |
 | **Static Proxy** | `s3-reverse-proxy/index.js` |
-| **Frontend** | `frontend/lib/api.ts`, `frontend/lib/socket.ts`, `frontend/store/authStore.ts`, `frontend/app/page.tsx`, `frontend/app/login/page.tsx`, `frontend/app/dashboard/page.tsx` |
+| **Frontend** | `frontend/lib/api.ts`, `frontend/lib/socket.ts`, `frontend/store/authStore.ts`, `frontend/components/Navbar.tsx`, `frontend/components/UserMenu.tsx`, `frontend/components/Footer.tsx`, `frontend/components/AuthCard.tsx`, `frontend/app/page.tsx`, `frontend/app/login/page.tsx`, `frontend/app/register/page.tsx`, `frontend/app/dashboard/page.tsx` |
