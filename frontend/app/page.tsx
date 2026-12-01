@@ -71,7 +71,7 @@ export default function HomePage() {
   const { user, isLoading, logout } = useAuthStore();
   const [selected, setSelected] = useState(PRESETS[0]);
   const [visibleLines, setVisibleLines] = useState<number>(
-    PRESETS[0].logs.length
+    PRESETS[0].logs.length,
   );
   const [isSimulating, setIsSimulating] = useState(false);
 
@@ -112,6 +112,12 @@ export default function HomePage() {
               <div className="h-8 w-24 animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-900" />
             ) : user ? (
               <div className="flex items-center gap-3">
+                <Link
+                  href="/dashboard"
+                  className="inline-flex h-8 items-center rounded-md bg-zinc-950 px-3 text-xs font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
+                >
+                  Dashboard
+                </Link>
                 <span className="hidden font-mono text-xs text-zinc-600 dark:text-zinc-400 sm:inline">
                   {user.email}
                 </span>
@@ -173,9 +179,18 @@ export default function HomePage() {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             {user ? (
-              <div className="inline-flex items-center gap-2 rounded-md border border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-medium dark:border-zinc-800 dark:bg-zinc-950">
-                <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-                Signed in as <span className="font-mono">{user.email}</span>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <div className="inline-flex items-center gap-2 rounded-md border border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-medium dark:border-zinc-800 dark:bg-zinc-950">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                  Signed in as <span className="font-mono">{user.email}</span>
+                </div>
+                <Link
+                  href="/dashboard"
+                  className="inline-flex h-10 items-center gap-2 rounded-md bg-zinc-950 px-5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
+                >
+                  Go to Dashboard
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
               </div>
             ) : (
               <>
