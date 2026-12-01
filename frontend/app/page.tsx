@@ -9,13 +9,12 @@ import {
   CheckCircle2,
   GitBranch,
   Globe,
-  LogOut,
   Play,
   Terminal,
-  Triangle,
 } from "lucide-react";
 import { useAuthStore } from "../store/authStore";
-import { ThemeToggle } from "../components/ThemeToggle";
+import { Navbar } from "../components/Navbar";
+import { Footer } from "../components/Footer";
 
 const PRESETS = [
   {
@@ -68,7 +67,7 @@ const PRESETS = [
 ];
 
 export default function HomePage() {
-  const { user, isLoading, logout } = useAuthStore();
+  const { user } = useAuthStore();
   const [selected, setSelected] = useState(PRESETS[0]);
   const [visibleLines, setVisibleLines] = useState<number>(
     PRESETS[0].logs.length,
@@ -97,58 +96,7 @@ export default function HomePage() {
       <div className="bg-hairline-grid pointer-events-none fixed inset-0" />
 
       {/* Top Navigation */}
-      <header className="sticky top-0 z-20 border-b border-zinc-200 bg-white/80 backdrop-blur-md dark:border-zinc-800 dark:bg-black/80">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
-          <Link href="/" className="flex items-center gap-2.5">
-            <Triangle className="h-4 w-4 fill-current" />
-            <span className="text-sm font-semibold tracking-tight">
-              ShipHost
-            </span>
-          </Link>
-
-          <div className="flex items-center gap-3">
-            <ThemeToggle />
-            {isLoading ? (
-              <div className="h-8 w-24 animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-900" />
-            ) : user ? (
-              <div className="flex items-center gap-3">
-                <Link
-                  href="/dashboard"
-                  className="inline-flex h-8 items-center rounded-md bg-zinc-950 px-3 text-xs font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
-                >
-                  Dashboard
-                </Link>
-                <span className="hidden font-mono text-xs text-zinc-600 dark:text-zinc-400 sm:inline">
-                  {user.email}
-                </span>
-                <button
-                  type="button"
-                  onClick={logout}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-zinc-200 px-3 text-xs font-medium transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:hover:bg-zinc-900"
-                >
-                  <LogOut className="h-3.5 w-3.5" />
-                  Sign out
-                </button>
-              </div>
-            ) : (
-              <div className="flex items-center gap-2">
-                <Link
-                  href="/login"
-                  className="inline-flex h-8 items-center rounded-md border border-zinc-200 px-3 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900"
-                >
-                  Log in
-                </Link>
-                <Link
-                  href="/login"
-                  className="inline-flex h-8 items-center rounded-md bg-zinc-950 px-3 text-xs font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
-                >
-                  Sign up
-                </Link>
-              </div>
-            )}
-          </div>
-        </div>
-      </header>
+      <Navbar />
 
       {/* Hero + Interactive Demo */}
       <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-6 pt-16 pb-24">
@@ -323,6 +271,7 @@ export default function HomePage() {
           </div>
         </section>
       </main>
+      <Footer />
     </div>
   );
 }
