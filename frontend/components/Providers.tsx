@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { ThemeProvider } from "next-themes";
 import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 import { useAuthStore } from "../store/authStore";
 
 export function Providers({ children }: { children: React.ReactNode }) {
