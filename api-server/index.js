@@ -86,8 +86,31 @@ app.get("/projects", requireAuth, async (req, res) => {
   const projects = await prisma.project.findMany({
     where: { userId: req.user.userId },
     include: { deployments: { orderBy: { createdAt: "desc" }, take: 5 } },
+    orderBy: { createdAt: "desc" },
   });
   return res.json({ projects });
+});
+
+app.get("/projects/:id", requireAuth, async (req, res) => {
+  const project = await prisma.project.findFirst({
+    where: { id: req.params.id, userId: req.user.userId },
+    include: { deployments: { orderBy: { createdAt: "desc" }, take: 10 } },
+  });
+  if (!project) {
+    return res.status(404).json({ error: "Project not found" });
+  }
+  return res.json({ project });
+});
+
+app.get("/deployments/:id/logs", requireAuth, async (req, res) => {
+  const logs = await prisma.log.findMany({
+    where: {
+      deploymentId: req.params.id,
+      deployment: { project: { userId: req.user.userId } },
+    },
+    orderBy: { createdAt: "asc" },
+  });
+  return res.json({ logs });
 });
 
 app.post("/deploy", requireAuth, async (req, res) => {
@@ -175,38 +198,42 @@ async function initRedisSubscribe() {
 
   subscriber.psubscribe("logs:*");
   subscriber.on("pmessage", async (pattern, channel, message) => {
-    // 1. Stream the live log to any browser watching this project on Socket.IO
-    io.to(channel).emit("message", message);
-
     try {
       const { DEPLOYMENT_ID, log } = JSON.parse(message);
-      if (!DEPLOYMENT_ID || !log) return;
+      if (DEPLOYMENT_ID && log) {
+        // 1. Update Deployment.status BEFORE emitting to Socket.IO so dashboard refresh sees the new status immediately
+        if (log === "Build started...") {
+          await prisma.deployment.update({
+            where: { id: DEPLOYMENT_ID },
+            data: { status: "IN_PROGRESS" },
+          });
+        } else if (log === "Done") {
+          await prisma.deployment.update({
+            where: { id: DEPLOYMENT_ID },
+            data: { status: "READY" },
+          });
+        } else if (log.startsWith("Build failed")) {
+          await prisma.deployment.update({
+            where: { id: DEPLOYMENT_ID },
+            data: { status: "FAIL" },
+          });
+        }
 
-      // Save the log line in Postgres so users can inspect build history later
-      await prisma.log.create({
-        data: { deploymentId: DEPLOYMENT_ID, log },
-      });
-
-      //Keep Deployment.status in sync so projects can be re-deployed once finished
-      if (log === "Build started...") {
-        await prisma.deployment.update({
-          where: { id: DEPLOYMENT_ID },
-          data: { status: "IN_PROGRESS" },
-        });
-      } else if (log === "Done") {
-        await prisma.deployment.update({
-          where: { id: DEPLOYMENT_ID },
-          data: { status: "READY" },
-        });
-      } else if (log.startsWith("Build failed")) {
-        await prisma.deployment.update({
-          where: { id: DEPLOYMENT_ID },
-          data: { status: "FAIL" },
-        });
+        // 2. Save log in Postgres (isolated so a log insert error never blocks status updates)
+        try {
+          await prisma.log.create({
+            data: { deploymentId: DEPLOYMENT_ID, log: log.replace(/\u0000/g, "") },
+          });
+        } catch (logErr) {
+          console.error("Failed to save log row:", logErr.message);
+        }
       }
     } catch (err) {
-      console.error("Failed to persist log:", err.message);
+      console.error("Failed to process Redis log:", err.message);
     }
+
+    // 3. Stream live log to connected dashboard clients after DB status is updated
+    io.to(channel).emit("message", message);
   });
 }
 
