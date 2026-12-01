@@ -32,7 +32,9 @@ function issueSession(res, user) {
   });
 
   if (process.env.FRONTEND_URL) {
-    return res.redirect(process.env.FRONTEND_URL);
+    // Send user straight to /dashboard after OAuth login succeeds
+    const baseUrl = process.env.FRONTEND_URL.replace(/\/$/, "");
+    return res.redirect(`${baseUrl}/dashboard`);
   }
   return res.json({ user: { id: user.id, email: user.email }, token });
 }
