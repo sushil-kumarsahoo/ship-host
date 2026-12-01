@@ -21,7 +21,7 @@ const PROJECT_ID = process.env.PROJECT_ID;
 const DEPLOYMENT_ID = process.env.DEPLOYMENT_ID;
 
 function publishLog(log){
-  publisher.publish(`logs:${PROJECT_ID}`, JSON.stringify({ log }));
+  publisher.publish(`logs:${PROJECT_ID}`, JSON.stringify({ DEPLOYMENT_ID, log }));
 }
 
 async function init() {
