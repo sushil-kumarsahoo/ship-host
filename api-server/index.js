@@ -82,6 +82,14 @@ app.post("/project", requireAuth, async (req, res) => {
   return res.json({ status: "success", data: { project } });
 });
 
+app.get("/projects", requireAuth, async (req, res) => {
+  const projects = await prisma.project.findMany({
+    where: { userId: req.user.userId },
+    include: { deployments: { orderBy: { createdAt: "desc" }, take: 5 } },
+  });
+  return res.json({ projects });
+});
+
 app.post("/deploy", requireAuth, async (req, res) => {
   const { projectId } = req.body || {};
   if (!projectId) {
@@ -166,8 +174,39 @@ async function initRedisSubscribe() {
   console.log("subscribed to logs...");
 
   subscriber.psubscribe("logs:*");
-  subscriber.on("pmessage", (pattern, channel, message) => {
+  subscriber.on("pmessage", async (pattern, channel, message) => {
+    // 1. Stream the live log to any browser watching this project on Socket.IO
     io.to(channel).emit("message", message);
+
+    try {
+      const { DEPLOYMENT_ID, log } = JSON.parse(message);
+      if (!DEPLOYMENT_ID || !log) return;
+
+      // Save the log line in Postgres so users can inspect build history later
+      await prisma.log.create({
+        data: { deploymentId: DEPLOYMENT_ID, log },
+      });
+
+      //Keep Deployment.status in sync so projects can be re-deployed once finished
+      if (log === "Build started...") {
+        await prisma.deployment.update({
+          where: { id: DEPLOYMENT_ID },
+          data: { status: "IN_PROGRESS" },
+        });
+      } else if (log === "Done") {
+        await prisma.deployment.update({
+          where: { id: DEPLOYMENT_ID },
+          data: { status: "READY" },
+        });
+      } else if (log.startsWith("Build failed")) {
+        await prisma.deployment.update({
+          where: { id: DEPLOYMENT_ID },
+          data: { status: "FAIL" },
+        });
+      }
+    } catch (err) {
+      console.error("Failed to persist log:", err.message);
+    }
   });
 }
 
