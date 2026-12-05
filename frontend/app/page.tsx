@@ -106,11 +106,6 @@ export default function HomePage() {
           transition={{ duration: 0.35, ease: "easeOut" }}
           className="mx-auto max-w-3xl text-center"
         >
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            Isolated Docker builds on AWS ECS &amp; S3
-          </div>
-
           <h1 className="text-4xl font-semibold tracking-tighter sm:text-6xl">
             Build and deploy the web.
             <br />
