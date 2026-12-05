@@ -18,7 +18,7 @@ export function ProjectRow({ project }: { project: Project }) {
   const siteUrl = `http://${project.subDomain}.localhost:8000`;
 
   return (
-    <div className="flex flex-col justify-between gap-4 px-5 py-4 transition-colors hover:bg-zinc-50/70 dark:hover:bg-[#1f232c]/60 md:flex-row md:items-center">
+    <div className="flex flex-col justify-between gap-4 px-5 py-4 transition-colors hover:bg-zinc-50/70 dark:hover:bg-[#252522]/60 md:flex-row md:items-center">
       {/* Left: Name, Status, Git Repo & Live Link */}
       <div className="min-w-0 flex-1 space-y-1.5">
         <div className="flex flex-wrap items-center gap-2.5">
@@ -59,14 +59,14 @@ export function ProjectRow({ project }: { project: Project }) {
         <div className="flex items-center gap-2">
           <Link
             href={`/dashboard/projects/${project.id}`}
-            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-zinc-200 px-3 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900"
+            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-zinc-200 px-3 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-stone-800 dark:text-zinc-300 dark:hover:bg-[#252522]"
           >
             <ScrollText className="h-3.5 w-3.5" />
             See Logs
           </Link>
           <Link
             href={`/dashboard/projects/${project.id}`}
-            className="inline-flex h-8 items-center gap-1 rounded-md bg-zinc-800 px-3 text-xs font-medium text-white shadow-xs transition-colors hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+            className="inline-flex h-8 items-center gap-1 rounded-md bg-zinc-800 px-3 text-xs font-medium text-white shadow-xs transition-colors hover:bg-zinc-700 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-200"
           >
             Open
             <ArrowRight className="h-3.5 w-3.5" />

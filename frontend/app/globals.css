@@ -17,9 +17,9 @@
 
 .dark .bg-ambient-glow {
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -12%, rgb(148 163 184 / 0.11), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 78% 4%, rgb(16 185 129 / 0.08), transparent 65%),
-    radial-gradient(ellipse 50% 40% at 22% 6%, rgb(99 102 241 / 0.09), transparent 65%);
+    radial-gradient(ellipse 80% 50% at 50% -12%, rgb(245 245 244 / 0.065), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 78% 4%, rgb(245 158 11 / 0.045), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 22% 6%, rgb(168 162 158 / 0.05), transparent 65%);
 }
 
 html,

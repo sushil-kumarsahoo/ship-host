@@ -4,7 +4,7 @@ import { BrandMark } from "./BrandMark";
 export function Footer() {
   return (
     // Hairline top border separates footer cleanly from main page content
-    <footer className="relative z-10 border-t border-zinc-200 bg-white/80 backdrop-blur-md dark:border-zinc-800 dark:bg-[#161922]/85">
+    <footer className="relative z-10 border-t border-zinc-200 bg-[#f2f1ed]/85 backdrop-blur-md dark:border-stone-800 dark:bg-[#171715]/85">
       <div className="mx-auto max-w-6xl px-6 py-10">
         {/* Top row: Brand + Quick Navigation Links */}
         <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-start">
@@ -27,7 +27,7 @@ export function Footer() {
           {/* Essential navigation columns */}
           <div className="grid grid-cols-2 gap-10 text-xs sm:grid-cols-3">
             <div className="space-y-2.5">
-              <p className="font-medium text-zinc-900 dark:text-zinc-100">
+              <p className="font-medium text-zinc-900 dark:text-stone-100">
                 Product
               </p>
               <ul className="space-y-2 text-zinc-600 dark:text-zinc-400">
@@ -50,7 +50,7 @@ export function Footer() {
             </div>
 
             <div className="space-y-2.5">
-              <p className="font-medium text-zinc-900 dark:text-zinc-100">
+              <p className="font-medium text-zinc-900 dark:text-stone-100">
                 Account
               </p>
               <ul className="space-y-2 text-zinc-600 dark:text-zinc-400">
@@ -68,7 +68,7 @@ export function Footer() {
             </div>
 
             <div className="space-y-2.5">
-              <p className="font-medium text-zinc-900 dark:text-zinc-100">
+              <p className="font-medium text-zinc-900 dark:text-stone-100">
                 Stack
               </p>
               <ul className="space-y-2 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">
@@ -81,7 +81,7 @@ export function Footer() {
         </div>
 
         {/* Bottom row: Copyright & tagline */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-zinc-200 pt-6 text-[11px] text-zinc-500 dark:border-zinc-800 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-zinc-200 pt-6 text-[11px] text-zinc-500 dark:border-stone-800 sm:flex-row sm:items-center">
           <p>© 2026 ShipHost. Built for learning cloud deployments.</p>
         </div>
       </div>

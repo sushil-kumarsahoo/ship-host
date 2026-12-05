@@ -91,7 +91,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-white text-zinc-900 dark:bg-[#111318] dark:text-zinc-100">
+    <div className="relative flex min-h-screen flex-col bg-[#f6f5f2] text-zinc-900 dark:bg-[#141413] dark:text-stone-100">
       {/* Subtle ambient top spotlight */}
       <div className="bg-ambient-glow pointer-events-none fixed inset-0" />
 
@@ -123,13 +123,13 @@ export default function HomePage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             {user ? (
               <div className="flex flex-wrap items-center justify-center gap-3">
-                <div className="inline-flex items-center gap-2 rounded-md border border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-medium dark:border-zinc-800 dark:bg-[#181b22]">
+                <div className="inline-flex items-center gap-2 rounded-md border border-zinc-200 bg-[#faf9f6] px-4 py-2 text-xs font-medium dark:border-stone-800 dark:bg-[#1c1c1a]">
                   <CheckCircle2 className="h-4 w-4 text-emerald-500" />
                   Signed in as <span className="font-mono">{user.email}</span>
                 </div>
                 <Link
                   href="/dashboard"
-                  className="inline-flex h-10 items-center gap-2 rounded-md bg-zinc-800 px-5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+                  className="inline-flex h-10 items-center gap-2 rounded-md bg-zinc-800 px-5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-zinc-700 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-200"
                 >
                   Go to Dashboard
                   <ArrowUpRight className="h-4 w-4" />
@@ -139,14 +139,14 @@ export default function HomePage() {
               <>
                 <Link
                   href="/login"
-                  className="inline-flex h-10 items-center gap-2 rounded-md bg-zinc-800 px-5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+                  className="inline-flex h-10 items-center gap-2 rounded-md bg-zinc-800 px-5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-zinc-700 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-200"
                 >
                   Start Deploying
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
                 <a
                   href="#demo"
-                  className="inline-flex h-10 items-center gap-2 rounded-md border border-zinc-200 bg-white px-5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-[#181b22] dark:text-zinc-300 dark:hover:bg-[#1f232c]"
+                  className="inline-flex h-10 items-center gap-2 rounded-md border border-zinc-200 bg-[#faf9f6] px-5 text-sm font-medium text-zinc-700 transition-colors hover:bg-[#efeee9] dark:border-stone-800 dark:bg-[#1c1c1a] dark:text-zinc-300 dark:hover:bg-[#252522]"
                 >
                   Interactive Preview
                 </a>
@@ -161,10 +161,10 @@ export default function HomePage() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.08, ease: "easeOut" }}
-          className="mx-auto mt-14 max-w-4xl overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-[#181b22]"
+          className="mx-auto mt-14 max-w-4xl overflow-hidden rounded-xl border border-zinc-200 bg-[#faf9f6] shadow-sm dark:border-stone-800 dark:bg-[#1c1c1a]"
         >
           {/* Window Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 px-4 py-3 dark:border-stone-800">
             <div className="flex items-center gap-2">
               {PRESETS.map((preset) => {
                 const active = preset.id === selected.id;
@@ -175,8 +175,8 @@ export default function HomePage() {
                     onClick={() => runPreview(preset)}
                     className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                       active
-                        ? "bg-zinc-800 text-white dark:bg-zinc-100 dark:text-zinc-900"
-                        : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-900"
+                        ? "bg-zinc-800 text-white dark:bg-stone-100 dark:text-stone-900"
+                        : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-[#252522]"
                     }`}
                   >
                     {preset.label}
@@ -189,7 +189,7 @@ export default function HomePage() {
               type="button"
               onClick={() => runPreview(selected)}
               disabled={isSimulating}
-              className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 px-2.5 py-1 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 disabled:opacity-50 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900"
+              className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 px-2.5 py-1 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 disabled:opacity-50 dark:border-stone-800 dark:text-zinc-300 dark:hover:bg-[#252522]"
             >
               <Play className="h-3 w-3" />
               {isSimulating ? "Building..." : "Replay Build"}
@@ -197,7 +197,7 @@ export default function HomePage() {
           </div>
 
           {/* Repo + Subdomain Status */}
-          <div className="grid divide-y divide-zinc-200 border-b border-zinc-200 text-xs dark:divide-zinc-800 dark:border-zinc-800 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+          <div className="grid divide-y divide-zinc-200 border-b border-zinc-200 text-xs dark:divide-stone-800 dark:border-stone-800 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
             <div className="flex items-center gap-2 px-4 py-2.5 text-zinc-600 dark:text-zinc-400">
               <GitBranch className="h-3.5 w-3.5 shrink-0" />
               <span className="truncate font-mono">{selected.repo}</span>
@@ -217,7 +217,7 @@ export default function HomePage() {
           </div>
 
           {/* Terminal Output */}
-          <div className="bg-zinc-900 p-5 font-mono text-xs leading-6 text-zinc-300 dark:bg-[#0d1016]">
+          <div className="bg-zinc-900 p-5 font-mono text-xs leading-6 text-zinc-300 dark:bg-[#121210]">
             {selected.logs.slice(0, visibleLines).map((line, i) => (
               <div key={`${selected.id}-${i}`} className="flex gap-3">
                 <span className="select-none text-zinc-600">
@@ -240,7 +240,7 @@ export default function HomePage() {
         </motion.section>
 
         {/* Minimal 3-Column Feature Grid */}
-        <section className="mx-auto mt-16 grid max-w-4xl divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#181b22] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <section className="mx-auto mt-16 grid max-w-4xl divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-[#faf9f6] dark:divide-stone-800 dark:border-stone-800 dark:bg-[#1c1c1a] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           <div className="p-6">
             <GitBranch className="mb-3 h-4 w-4 text-zinc-500" />
             <h2 className="text-sm font-medium">Git-to-Container</h2>

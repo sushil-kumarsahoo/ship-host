@@ -3,7 +3,7 @@
 export function StatusBadge({ status }: { status?: string }) {
   if (!status) {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 px-2 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-zinc-800">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 px-2 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-stone-800">
         NEW
       </span>
     );

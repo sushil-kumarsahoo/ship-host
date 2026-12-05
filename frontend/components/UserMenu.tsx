@@ -33,17 +33,17 @@ export function UserMenu() {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-label="Account menu"
-        className="flex h-8 w-8 items-center justify-center rounded-full border border-zinc-700/20 bg-zinc-800 text-xs font-semibold text-white transition-opacity hover:opacity-85 dark:border-zinc-700 dark:bg-zinc-100 dark:text-zinc-900"
+        className="flex h-8 w-8 items-center justify-center rounded-full border border-zinc-700/20 bg-zinc-800 text-xs font-semibold text-white transition-opacity hover:opacity-85 dark:border-stone-700 dark:bg-stone-100 dark:text-stone-900"
       >
         {initial}
       </button>
 
       {/* Dropdown dialog */}
       {open && (
-        <div className="absolute right-0 mt-2 w-60 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-lg dark:border-zinc-800 dark:bg-[#181b22]">
+        <div className="absolute right-0 mt-2 w-60 overflow-hidden rounded-xl border border-zinc-200 bg-[#faf9f6] shadow-lg dark:border-stone-800 dark:bg-[#1c1c1a]">
           {/* User info header */}
-          <div className="border-b border-zinc-200 px-3.5 py-2.5 dark:border-zinc-800">
-            <p className="truncate font-mono text-xs font-medium text-zinc-900 dark:text-zinc-100">
+          <div className="border-b border-zinc-200 px-3.5 py-2.5 dark:border-stone-800">
+            <p className="truncate font-mono text-xs font-medium text-zinc-900 dark:text-stone-100">
               {user.email}
             </p>
             <p className="mt-0.5 text-[11px] text-zinc-500">
@@ -56,7 +56,7 @@ export function UserMenu() {
             <Link
               href="/dashboard"
               onClick={() => setOpen(false)}
-              className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-zinc-700 transition-colors hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-900"
+              className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-zinc-700 transition-colors hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-[#252522]"
             >
               <LayoutDashboard className="h-3.5 w-3.5" />
               Dashboard
@@ -64,7 +64,7 @@ export function UserMenu() {
             <Link
               href="/"
               onClick={() => setOpen(false)}
-              className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-zinc-700 transition-colors hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-900"
+              className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-zinc-700 transition-colors hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-[#252522]"
             >
               <Home className="h-3.5 w-3.5" />
               Home
@@ -72,7 +72,7 @@ export function UserMenu() {
           </div>
 
           {/* Logout action */}
-          <div className="border-t border-zinc-200 p-1.5 dark:border-zinc-800">
+          <div className="border-t border-zinc-200 p-1.5 dark:border-stone-800">
             <button
               type="button"
               onClick={() => {

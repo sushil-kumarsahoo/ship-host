@@ -65,14 +65,14 @@ export default function DashboardPage() {
 
   if (isLoading || !user) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-white text-xs text-zinc-500 dark:bg-[#111318]">
+      <div className="flex min-h-screen items-center justify-center bg-[#f6f5f2] text-xs text-zinc-500 dark:bg-[#141413]">
         Loading workspace...
       </div>
     );
   }
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-white text-zinc-900 dark:bg-[#111318] dark:text-zinc-100">
+    <div className="relative flex min-h-screen flex-col bg-[#f6f5f2] text-zinc-900 dark:bg-[#141413] dark:text-stone-100">
       <Navbar />
 
       <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 space-y-6 px-6 py-8">
@@ -103,14 +103,14 @@ export default function DashboardPage() {
                   placeholder="Search projects..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="h-9 w-full rounded-md border border-zinc-200 bg-transparent pr-3 pl-8 text-xs outline-none focus:border-zinc-800 dark:border-zinc-800 dark:focus:border-white"
+                  className="h-9 w-full rounded-md border border-zinc-200 bg-transparent pr-3 pl-8 text-xs outline-none focus:border-zinc-800 dark:border-stone-800 dark:focus:border-white"
                 />
               </div>
 
               <button
                 type="button"
                 onClick={() => setIsModalOpen(true)}
-                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md bg-zinc-800 px-3.5 text-xs font-medium text-white shadow-xs transition-colors hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md bg-zinc-800 px-3.5 text-xs font-medium text-white shadow-xs transition-colors hover:bg-zinc-700 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-200"
               >
                 <Plus className="h-3.5 w-3.5" />
                 New Project
@@ -127,7 +127,7 @@ export default function DashboardPage() {
 
         {/* Row-by-row Projects List */}
         {filteredProjects.length === 0 ? (
-          <div className="rounded-xl border border-zinc-200 p-12 text-center dark:border-zinc-800">
+          <div className="rounded-xl border border-zinc-200 p-12 text-center dark:border-stone-800">
             <p className="text-sm font-medium">
               {projects.length === 0
                 ? "No projects yet"
@@ -140,7 +140,7 @@ export default function DashboardPage() {
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-zinc-200 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#181b22]">
+          <div className="divide-y divide-zinc-200 overflow-hidden rounded-xl border border-zinc-200 bg-[#faf9f6] dark:divide-stone-800 dark:border-stone-800 dark:bg-[#1c1c1a]">
             {filteredProjects.map((project) => (
               <ProjectRow key={project.id} project={project} />
             ))}
