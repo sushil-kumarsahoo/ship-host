@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Triangle } from "lucide-react";
 import { useAuthStore } from "../store/authStore";
+import { BrandMark } from "./BrandMark";
 import { ThemeToggle } from "./ThemeToggle";
 import { UserMenu } from "./UserMenu";
 
@@ -14,9 +14,8 @@ export function Navbar() {
     <header className="sticky top-0 z-20 border-b border-zinc-200 bg-white/80 backdrop-blur-md dark:border-zinc-800 dark:bg-black/80">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
         {/* Brand logo linking back to home */}
-        <Link href="/" className="flex items-center gap-2.5">
-          <Triangle className="h-4 w-4 fill-current" />
-          <span className="text-sm font-semibold tracking-tight">ShipHost</span>
+        <Link href="/" className="inline-flex items-center">
+          <BrandMark />
         </Link>
 
         {/* Right side: Theme toggle + UserMenu (logged in) or Log in / Sign up */}

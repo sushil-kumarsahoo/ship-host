@@ -8,13 +8,13 @@ import {
   Clock,
   ExternalLink,
   GitBranch,
-  Rocket,
   Terminal,
 } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { createLogSocket } from "@/lib/socket";
 import { useAuthStore } from "@/store/authStore";
 import { Navbar } from "@/components/Navbar";
+import { DeployLogo } from "@/components/DeployLogo";
 import { StatusBadge } from "@/components/StatusBadge";
 import { BuildTerminal } from "@/components/BuildTerminal";
 import { Deployment, Project } from "@/types/project";
@@ -248,7 +248,7 @@ export default function ProjectDetailPage({
                   disabled={deploying || isBuilding}
                   className="inline-flex h-9 items-center gap-1.5 rounded-md bg-zinc-950 px-4 text-xs font-medium text-white transition-colors hover:bg-zinc-800 disabled:opacity-50 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
                 >
-                  <Rocket className="h-3.5 w-3.5" />
+                  <DeployLogo className="h-4 w-4" />
                   {deploying
                     ? "Starting..."
                     : isBuilding

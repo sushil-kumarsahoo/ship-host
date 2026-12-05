@@ -4,9 +4,10 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
-import { ArrowLeft, Triangle } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { API_URL } from "../lib/api";
 import { useAuthStore } from "../store/authStore";
+import { BrandMark } from "./BrandMark";
 import { ThemeToggle } from "./ThemeToggle";
 
 // Shared OAuth card used by both /login and /register
@@ -48,11 +49,8 @@ export function AuthCard({
           transition={{ duration: 0.3, ease: "easeOut" }}
           className="w-full max-w-sm rounded-xl border border-zinc-200 bg-white p-7 dark:border-zinc-800 dark:bg-[#050505]"
         >
-          <div className="mb-6 flex items-center gap-2">
-            <Triangle className="h-4 w-4 fill-current" />
-            <span className="text-sm font-semibold tracking-tight">
-              ShipHost
-            </span>
+          <div className="mb-6">
+            <BrandMark />
           </div>
 
           <h1 className="text-xl font-semibold tracking-tight">
