@@ -11,7 +11,7 @@ export function Navbar() {
   const { user, isLoading } = useAuthStore();
 
   return (
-    <header className="sticky top-0 z-20 border-b border-zinc-200 bg-white/80 backdrop-blur-md dark:border-zinc-800 dark:bg-black/80">
+    <header className="sticky top-0 z-20 border-b border-zinc-200 bg-white/80 backdrop-blur-md dark:border-zinc-800 dark:bg-[#161922]/85">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
         {/* Brand logo linking back to home */}
         <Link href="/" className="inline-flex items-center">
@@ -35,7 +35,7 @@ export function Navbar() {
               </Link>
               <Link
                 href="/register"
-                className="inline-flex h-8 items-center rounded-md bg-zinc-950 px-3 text-xs font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
+                className="inline-flex h-8 items-center rounded-md bg-zinc-800 px-3 text-xs font-medium text-white shadow-xs transition-colors hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
               >
                 Sign up
               </Link>

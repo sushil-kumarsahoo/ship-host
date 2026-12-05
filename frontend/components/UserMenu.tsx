@@ -33,14 +33,14 @@ export function UserMenu() {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-label="Account menu"
-        className="flex h-8 w-8 items-center justify-center rounded-full border border-zinc-300 bg-zinc-950 text-xs font-semibold text-white transition-opacity hover:opacity-85 dark:border-zinc-700 dark:bg-white dark:text-black"
+        className="flex h-8 w-8 items-center justify-center rounded-full border border-zinc-700/20 bg-zinc-800 text-xs font-semibold text-white transition-opacity hover:opacity-85 dark:border-zinc-700 dark:bg-zinc-100 dark:text-zinc-900"
       >
         {initial}
       </button>
 
       {/* Dropdown dialog */}
       {open && (
-        <div className="absolute right-0 mt-2 w-60 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-lg dark:border-zinc-800 dark:bg-[#0a0a0a]">
+        <div className="absolute right-0 mt-2 w-60 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-lg dark:border-zinc-800 dark:bg-[#181b22]">
           {/* User info header */}
           <div className="border-b border-zinc-200 px-3.5 py-2.5 dark:border-zinc-800">
             <p className="truncate font-mono text-xs font-medium text-zinc-900 dark:text-zinc-100">

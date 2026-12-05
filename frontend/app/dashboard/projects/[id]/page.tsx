@@ -165,7 +165,7 @@ export default function ProjectDetailPage({
 
   if (isLoading || !user) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-white text-xs text-zinc-500 dark:bg-black">
+      <div className="flex min-h-screen items-center justify-center bg-white text-xs text-zinc-500 dark:bg-[#111318]">
         Loading project...
       </div>
     );
@@ -175,14 +175,14 @@ export default function ProjectDetailPage({
   const latestStatus = project?.deployments?.[0]?.status;
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-white text-zinc-950 dark:bg-black dark:text-zinc-50">
+    <div className="relative flex min-h-screen flex-col bg-white text-zinc-900 dark:bg-[#111318] dark:text-zinc-100">
       <Navbar />
 
       <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 space-y-6 px-6 py-8">
         <div>
           <Link
             href="/dashboard"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             All Projects
@@ -202,7 +202,7 @@ export default function ProjectDetailPage({
         ) : (
           <>
             {/* Project Header */}
-            <section className="flex flex-col justify-between gap-4 rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-[#050505] sm:flex-row sm:items-center">
+            <section className="flex flex-col justify-between gap-4 rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-[#181b22] sm:flex-row sm:items-center">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2.5">
                   <h1 className="text-xl font-semibold tracking-tight">
@@ -246,7 +246,7 @@ export default function ProjectDetailPage({
                   type="button"
                   onClick={handleDeploy}
                   disabled={deploying || isBuilding}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-md bg-zinc-950 px-4 text-xs font-medium text-white transition-colors hover:bg-zinc-800 disabled:opacity-50 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-md bg-zinc-800 px-4 text-xs font-medium text-white shadow-xs transition-colors hover:bg-zinc-700 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
                 >
                   <DeployLogo className="h-4 w-4" />
                   {deploying
@@ -293,8 +293,8 @@ export default function ProjectDetailPage({
                           }}
                           className={`flex w-full items-center justify-between rounded-xl border p-4 text-left transition-colors ${
                             active
-                              ? "border-zinc-950 bg-zinc-50 dark:border-zinc-400 dark:bg-zinc-950"
-                              : "border-zinc-200 bg-white hover:border-zinc-400 dark:border-zinc-800 dark:bg-[#050505] dark:hover:border-zinc-700"
+                              ? "border-zinc-800 bg-zinc-50 dark:border-zinc-500 dark:bg-[#1f232c]"
+                              : "border-zinc-200 bg-white hover:border-zinc-400 dark:border-zinc-800 dark:bg-[#181b22] dark:hover:border-zinc-700"
                           }`}
                         >
                           <div className="space-y-1">

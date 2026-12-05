@@ -7,11 +7,19 @@
   --font-mono: var(--font-geist-mono);
 }
 
-.bg-hairline-grid {
-  background-size: 48px 48px;
+/* Soft ambient top spotlight replacing harsh grid lines */
+.bg-ambient-glow {
   background-image:
-    linear-gradient(to right, rgb(113 113 122 / 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(113 113 122 / 0.08) 1px, transparent 1px);
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgb(24 24 27 / 0.045), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 80% 5%, rgb(16 185 129 / 0.05), transparent 65%),
+    radial-gradient(ellipse 45% 35% at 20% 8%, rgb(59 130 246 / 0.05), transparent 65%);
+}
+
+.dark .bg-ambient-glow {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -12%, rgb(148 163 184 / 0.11), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 78% 4%, rgb(16 185 129 / 0.08), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 22% 6%, rgb(99 102 241 / 0.09), transparent 65%);
 }
 
 html,

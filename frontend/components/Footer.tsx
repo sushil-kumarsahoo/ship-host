@@ -4,7 +4,7 @@ import { BrandMark } from "./BrandMark";
 export function Footer() {
   return (
     // Hairline top border separates footer cleanly from main page content
-    <footer className="relative z-10 border-t border-zinc-200 bg-white/80 backdrop-blur-md dark:border-zinc-800 dark:bg-black/80">
+    <footer className="relative z-10 border-t border-zinc-200 bg-white/80 backdrop-blur-md dark:border-zinc-800 dark:bg-[#161922]/85">
       <div className="mx-auto max-w-6xl px-6 py-10">
         {/* Top row: Brand + Quick Navigation Links */}
         <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-start">
@@ -27,22 +27,22 @@ export function Footer() {
           {/* Essential navigation columns */}
           <div className="grid grid-cols-2 gap-10 text-xs sm:grid-cols-3">
             <div className="space-y-2.5">
-              <p className="font-medium text-zinc-950 dark:text-zinc-100">
+              <p className="font-medium text-zinc-900 dark:text-zinc-100">
                 Product
               </p>
               <ul className="space-y-2 text-zinc-600 dark:text-zinc-400">
                 <li>
-                  <Link href="/" className="hover:text-zinc-950 dark:hover:text-white">
+                  <Link href="/" className="hover:text-zinc-900 dark:hover:text-white">
                     Home
                   </Link>
                 </li>
                 <li>
-                  <Link href="/dashboard" className="hover:text-zinc-950 dark:hover:text-white">
+                  <Link href="/dashboard" className="hover:text-zinc-900 dark:hover:text-white">
                     Dashboard
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#demo" className="hover:text-zinc-950 dark:hover:text-white">
+                  <Link href="/#demo" className="hover:text-zinc-900 dark:hover:text-white">
                     Preview
                   </Link>
                 </li>
@@ -50,17 +50,17 @@ export function Footer() {
             </div>
 
             <div className="space-y-2.5">
-              <p className="font-medium text-zinc-950 dark:text-zinc-100">
+              <p className="font-medium text-zinc-900 dark:text-zinc-100">
                 Account
               </p>
               <ul className="space-y-2 text-zinc-600 dark:text-zinc-400">
                 <li>
-                  <Link href="/login" className="hover:text-zinc-950 dark:hover:text-white">
+                  <Link href="/login" className="hover:text-zinc-900 dark:hover:text-white">
                     Log in
                   </Link>
                 </li>
                 <li>
-                  <Link href="/register" className="hover:text-zinc-950 dark:hover:text-white">
+                  <Link href="/register" className="hover:text-zinc-900 dark:hover:text-white">
                     Sign up
                   </Link>
                 </li>
@@ -68,7 +68,7 @@ export function Footer() {
             </div>
 
             <div className="space-y-2.5">
-              <p className="font-medium text-zinc-950 dark:text-zinc-100">
+              <p className="font-medium text-zinc-900 dark:text-zinc-100">
                 Stack
               </p>
               <ul className="space-y-2 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">

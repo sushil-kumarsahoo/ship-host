@@ -48,7 +48,7 @@ export function NewProjectModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-xl border border-zinc-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-[#09090b]"
+        className="w-full max-w-md rounded-xl border border-zinc-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-[#181b22]"
       >
         <div className="flex items-center justify-between">
           <div>
@@ -63,7 +63,7 @@ export function NewProjectModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="flex h-8 w-8 items-center justify-center rounded-md text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:hover:bg-zinc-900 dark:hover:text-white"
+            className="flex h-8 w-8 items-center justify-center rounded-md text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-900 dark:hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
@@ -81,7 +81,7 @@ export function NewProjectModal({
               placeholder="my-react-app"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="h-9 w-full rounded-md border border-zinc-200 bg-transparent px-3 text-xs outline-none focus:border-zinc-950 dark:border-zinc-800 dark:focus:border-white"
+              className="h-9 w-full rounded-md border border-zinc-200 bg-transparent px-3 text-xs outline-none focus:border-zinc-800 dark:border-zinc-800 dark:focus:border-white"
             />
           </div>
 
@@ -95,7 +95,7 @@ export function NewProjectModal({
               placeholder="https://github.com/user/repo.git"
               value={gitURL}
               onChange={(e) => setGitURL(e.target.value)}
-              className="h-9 w-full rounded-md border border-zinc-200 bg-transparent px-3 font-mono text-xs outline-none focus:border-zinc-950 dark:border-zinc-800 dark:focus:border-white"
+              className="h-9 w-full rounded-md border border-zinc-200 bg-transparent px-3 font-mono text-xs outline-none focus:border-zinc-800 dark:border-zinc-800 dark:focus:border-white"
             />
           </div>
 
@@ -110,7 +110,7 @@ export function NewProjectModal({
             <button
               type="submit"
               disabled={creating}
-              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-zinc-950 px-4 text-xs font-medium text-white transition-colors hover:bg-zinc-800 disabled:opacity-50 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-zinc-800 px-4 text-xs font-medium text-white shadow-xs transition-colors hover:bg-zinc-700 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
             >
               <Plus className="h-3.5 w-3.5" />
               {creating ? "Creating..." : "Create Project"}

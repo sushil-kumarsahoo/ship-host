@@ -30,9 +30,9 @@ export function BuildTerminal({
   }, [logs]);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-zinc-800 bg-[#09090b] shadow-lg">
+    <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 shadow-lg dark:bg-[#0d1016]">
       {/* Terminal header bar */}
-      <div className="flex items-center justify-between border-b border-zinc-800 bg-[#111113] px-4 py-2.5">
+      <div className="flex items-center justify-between border-b border-zinc-800 bg-zinc-800 px-4 py-2.5 dark:bg-[#151922]">
         <div className="flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-red-500/80" />
           <span className="h-2.5 w-2.5 rounded-full bg-amber-500/80" />

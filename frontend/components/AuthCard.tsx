@@ -28,13 +28,13 @@ export function AuthCard({
   }, [user, isLoading, router]);
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-white text-zinc-950 dark:bg-black dark:text-zinc-50">
-      <div className="bg-hairline-grid pointer-events-none fixed inset-0" />
+    <div className="relative flex min-h-screen flex-col bg-white text-zinc-900 dark:bg-[#111318] dark:text-zinc-100">
+      <div className="bg-ambient-glow pointer-events-none fixed inset-0" />
 
       <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-xs font-medium text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
+          className="inline-flex items-center gap-2 text-xs font-medium text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back
@@ -47,7 +47,7 @@ export function AuthCard({
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
-          className="w-full max-w-sm rounded-xl border border-zinc-200 bg-white p-7 dark:border-zinc-800 dark:bg-[#050505]"
+          className="w-full max-w-sm rounded-xl border border-zinc-200 bg-white p-7 dark:border-zinc-800 dark:bg-[#181b22]"
         >
           <div className="mb-6">
             <BrandMark />
@@ -63,14 +63,14 @@ export function AuthCard({
           </p>
 
           {/* Mode Toggle */}
-          <div className="mt-5 grid grid-cols-2 rounded-md border border-zinc-200 bg-zinc-50 p-0.5 dark:border-zinc-800 dark:bg-zinc-950">
+          <div className="mt-5 grid grid-cols-2 rounded-md border border-zinc-200 bg-zinc-50 p-0.5 dark:border-zinc-800 dark:bg-[#111318]">
             <button
               type="button"
               onClick={() => setMode("signin")}
               className={`rounded-[5px] py-1.5 text-xs font-medium transition-colors ${
                 mode === "signin"
-                  ? "bg-white text-zinc-950 shadow-xs dark:bg-zinc-900 dark:text-white"
-                  : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-200"
+                  ? "bg-white text-zinc-900 shadow-xs dark:bg-zinc-900 dark:text-white"
+                  : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
               }`}
             >
               Log in
@@ -80,8 +80,8 @@ export function AuthCard({
               onClick={() => setMode("register")}
               className={`rounded-[5px] py-1.5 text-xs font-medium transition-colors ${
                 mode === "register"
-                  ? "bg-white text-zinc-950 shadow-xs dark:bg-zinc-900 dark:text-white"
-                  : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-200"
+                  ? "bg-white text-zinc-900 shadow-xs dark:bg-zinc-900 dark:text-white"
+                  : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
               }`}
             >
               Sign up
@@ -92,7 +92,7 @@ export function AuthCard({
           <div className="mt-5 flex flex-col gap-2.5">
             <a
               href={`${API_URL}/auth/github`}
-              className="flex h-10 w-full items-center justify-center gap-2.5 rounded-md bg-zinc-950 px-4 text-xs font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
+              className="flex h-10 w-full items-center justify-center gap-2.5 rounded-md bg-zinc-800 px-4 text-xs font-medium text-white shadow-xs transition-colors hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
             >
               <svg
                 className="h-4 w-4 fill-current"
@@ -108,7 +108,7 @@ export function AuthCard({
 
             <a
               href={`${API_URL}/auth/google`}
-              className="flex h-10 w-full items-center justify-center gap-2.5 rounded-md border border-zinc-200 bg-white px-4 text-xs font-medium text-zinc-900 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-black dark:text-zinc-100 dark:hover:bg-zinc-950"
+              className="flex h-10 w-full items-center justify-center gap-2.5 rounded-md border border-zinc-200 bg-white px-4 text-xs font-medium text-zinc-900 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-[#1f232c] dark:text-zinc-100 dark:hover:bg-[#272c38]"
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
                 <path
