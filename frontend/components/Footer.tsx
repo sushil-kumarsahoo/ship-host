@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Triangle } from "lucide-react";
+import { BrandMark } from "./BrandMark";
 
 export function Footer() {
   return (
@@ -10,11 +10,8 @@ export function Footer() {
         <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-start">
           {/* Brand & short platform description */}
           <div className="space-y-2">
-            <Link href="/" className="inline-flex items-center gap-2">
-              <Triangle className="h-4 w-4 fill-current" />
-              <span className="text-sm font-semibold tracking-tight">
-                ShipHost
-              </span>
+            <Link href="/" className="inline-flex items-center">
+              <BrandMark size="sm" />
             </Link>
             <p className="max-w-xs text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
               Deploy static web apps from Git with isolated AWS ECS builds,
@@ -85,8 +82,7 @@ export function Footer() {
 
         {/* Bottom row: Copyright & tagline */}
         <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-zinc-200 pt-6 text-[11px] text-zinc-500 dark:border-zinc-800 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} ShipHost. Built for learning cloud deployments.</p>
-          <p className="font-mono">Ports: 3000 · 8000 · 9000 · 9001</p>
+          <p>© 2026 ShipHost. Built for learning cloud deployments.</p>
         </div>
       </div>
     </footer>
