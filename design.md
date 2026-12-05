@@ -17,7 +17,8 @@ Simple blueprint of how the project is built and why each piece exists.
 
 ## 2. Key Technical Choices
 
-- **UI Style**: Vercel / Linear minimal black-and-white theme with dark/light toggle, `Lenis` smooth scrolling, and hidden scrollbar.
+- **UI Style**: Warm alabaster light theme (`#f6f5f2` / `#faf9f6`, neutral `zinc-800` buttons) and warm obsidian dark theme (`#141413` / `#1c1c1a`, `stone` borders) with `.bg-ambient-glow` radial spotlight, custom `DeployLogo` / `BrandMark`, `ThemeToggle`, `Lenis` smooth scrolling, hidden scrollbars, and `devIndicators: false`.
+- **Next.js Config**: `cacheComponents: true` with `<Suspense>` around `[id]` `params` (`ProjectDetailPage`) and static footer copyright year so routes prerender cleanly.
 - **Frontend State**: `apiFetch` (native `fetch` with `credentials: "include"`) + Zustand (`useAuthStore`) instead of Redux or TanStack Query.
 - **Auth**: GitHub + Google OAuth 2.0 in `api-server/routes/auth.js`, stored as a 7-day JWT in an `httpOnly` cookie (`requireAuth` middleware).
 - **Logs**: Upstash Redis Pub/Sub for real-time streaming + PostgreSQL `Log` table for saved history (no ClickHouse trial, easy to host free online).
@@ -43,8 +44,8 @@ Simple blueprint of how the project is built and why each piece exists.
 
 ---
 
-## 5. Next Small Tasks
+## 5. Implemented Recently & Next Optional Tasks
 
-1. Add `GET /deployments/:id/logs` + UI modal/drawer on `/dashboard` to view past build logs saved in Postgres.
-2. Optional: Support `build/` (Create React App) and `out/` (Next.js static export) in `build-server/script.js` alongside `dist/`.
-3. Optional: Replace static AWS keys in ECS `RunTaskCommand` overrides with an ECS IAM Task Role.
+- **Done**: Added `GET /projects/:id`, `GET /deployments/:id/logs`, row-based `/dashboard`, and `/dashboard/projects/[id]` to view deployment history and past build logs saved in Postgres inside `BuildTerminal.tsx`.
+- **Optional 1**: Support `build/` (Create React App) and `out/` (Next.js static export) in `build-server/script.js` alongside `dist/`.
+- **Optional 2**: Replace static AWS keys in ECS `RunTaskCommand` overrides with an ECS IAM Task Role.

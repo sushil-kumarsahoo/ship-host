@@ -12,7 +12,7 @@ Deploy static web apps (React, Vite, Vue, static Next.js) from a GitHub URL with
 2. **Create Project (`frontend` → `api-server`)**: Enter a project name and GitHub URL on `/dashboard`. `api-server` saves the project with a unique `subDomain`.
 3. **Start Build (`api-server` → `AWS ECS`)**: Clicking **Deploy** creates a `Deployment` (`QUEUED`) and starts an isolated `build-server` container on AWS ECS Fargate.
 4. **Build & Upload (`build-server` → `AWS S3`)**: The container clones the repo, runs `npm install && npm run build`, and uploads `dist/` to S3 under `__outputs/<subDomain>/`.
-5. **Stream & Save Logs (`build-server` → `Redis` → `api-server` → `frontend`)**: Every log line goes to Upstash Redis (`logs:<subDomain>`), streams live to `/dashboard` via Socket.IO (`9001`), and saves to PostgreSQL (`Log` + `Deployment.status`).
+5. **Stream & Save Logs (`build-server` → `Redis` → `api-server` → `frontend`)**: Every log line goes to Upstash Redis (`logs:<subDomain>`), streams live to `/dashboard/projects/[id]` via Socket.IO (`9001`), and saves to PostgreSQL (`Log` + `Deployment.status`).
 6. **Serve Site (`s3-reverse-proxy`)**: Opening `http://<subDomain>.localhost:8000` serves the built files directly from S3.
 
 ---
@@ -21,7 +21,7 @@ Deploy static web apps (React, Vite, Vue, static Next.js) from a GitHub URL with
 
 | Folder / File | Purpose |
 | --- | --- |
-| `frontend/` | Next.js 16 UI — Landing page, OAuth Login, Dashboard (`3000`) |
+| `frontend/` | Next.js 16 UI — Landing page, OAuth Login/Register, Row Dashboard, Project Terminal (`3000`) |
 | `api-server/` | Express 5 API (`9000`), OAuth, Prisma, ECS runner, Socket.IO (`9001`) |
 | `build-server/` | Docker container (Ubuntu + Node 24 + Git) that builds repos & uploads to S3 |
 | `s3-reverse-proxy/` | Express proxy (`8000`) serving `<subDomain>.localhost:8000` from S3 |
@@ -45,10 +45,11 @@ docker push <account-id>.dkr.ecr.<region>.amazonaws.com/build-server:latest
 ### 2. Start `api-server` (Ports `9000` & `9001`)
 Add `api-server/.env`:
 ```env
-DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DB_NAME?sslmode=require"
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DB_NAME?sslmode=verify-full"
 REDIS_URL="rediss://default:PASSWORD@HOST.upstash.io:6379"
 JWT_SECRET="replace_with_a_long_random_secret"
 FRONTEND_URL="http://localhost:3000"
+API_BASE_URL="http://localhost:9000"
 AWS_ACCESS_KEY="YOUR_AWS_ACCESS_KEY"
 AWS_SECRET_ACCESS_KEY="YOUR_AWS_SECRET_KEY"
 GITHUB_CLIENT_ID="YOUR_GITHUB_CLIENT_ID"
@@ -87,5 +88,5 @@ npm run dev
 
 ### 5. Test
 1. Open `http://localhost:3000` → Sign in with GitHub or Google at `/login`.
-2. Go to `/dashboard`, create a project with a public Vite/React repo URL, and click **Deploy**.
-3. Watch live logs until `Done`, then open `http://<subDomain>.localhost:8000`.
+2. On `/dashboard`, click **+ New Project** to save a public Vite/React repo URL, then click **Open** (or **See Logs**) to go to `/dashboard/projects/[id]`.
+3. Click **Deploy**, watch live logs in the build terminal until `Done`, then click **Visit Site** (or open `http://<subDomain>.localhost:8000`).

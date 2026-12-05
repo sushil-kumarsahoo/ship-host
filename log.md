@@ -41,3 +41,19 @@ Simple chronological history of why things were changed, fixed, or reverted.
 - **Fixed `QUEUED` Status Race Condition (`api-server/index.js`, `build-server/script.js`)**:
   - In `api-server/index.js` (`initRedisSubscribe`), moved `io.to(channel).emit(...)` **after** `await prisma.deployment.update(...)` so `loadProjects()` never reads stale `QUEUED` status when `"Done"` arrives.
   - In `build-server/script.js`, returned the Redis Promise from `publishLog` and `await`ed `publishLog("Done")` and `publishLog("Build failed...")` before `publisher.quit()`.
+
+### 9. Row-Based Dashboard, Project Detail Page & Saved Build Logs (`2026-12-03`)
+- **Backend Endpoints (`api-server/index.js`)**: Added `GET /projects/:id` and `GET /deployments/:id/logs`; stripped `\u0000` null bytes before inserting into `Log` and wrapped log inserts in `try/catch` so DB log errors never block `Deployment.status` updates.
+- **Frontend Split**: Refactored `/dashboard` (`ProjectRow.tsx`, `NewProjectModal.tsx`, `StatusBadge.tsx`) into a clean project list, and moved live/saved log viewing (`BuildTerminal.tsx`) + **Deploy** actions into `/dashboard/projects/[id]/page.tsx`.
+
+### 10. Custom Brand Logos & Hero / Footer Cleanup (`2026-12-04`)
+- **Custom SVGs**: Added `DeployLogo.tsx` (rocket SVG) and `BrandMark.tsx`, aligning logo + `ShipHost` typography across `Navbar`, `Footer`, `AuthCard`, and the **Deploy** button.
+- **Cleanup**: Removed the top hero status badge in `frontend/app/page.tsx`, and replaced `new Date().getFullYear()` in `Footer.tsx` with a static year (`2026`) to avoid Next.js 16 `cacheComponents` client prerender errors.
+
+### 11. Warm Light/Dark Palette, Ambient Spotlight & Auth UI Polish (`2026-12-05`)
+- **Background & Theme**: Replaced `.bg-hairline-grid` in `frontend/app/globals.css` with `.bg-ambient-glow` (soft top radial spotlight), softened Light Theme to warm alabaster (`#f6f5f2` / `#faf9f6`, `zinc-800` primary buttons), and updated Dark Theme to warm obsidian/stone (`#141413` / `#1c1c1a` / `#252522`, removing blue/slate tint).
+- **Minimal UI**: Set `devIndicators: false` in `frontend/next.config.ts` to hide the floating Next.js `N` DevTools badge; removed `<ThemeToggle />` and the JWT session-cookie footer text from `AuthCard.tsx`.
+
+### 12. Wrapped Dynamic `[id]` Route in `<Suspense>` (`2026-12-05`)
+- **Change**: Extracted `ProjectDetailContent` and wrapped `use(params)` inside `<Suspense fallback={<ProjectDetailLoading />}>` in `frontend/app/dashboard/projects/[id]/page.tsx`.
+- **Why**: Required by Next.js 16 `cacheComponents: true` so the outer shell prerenders without throwing `blocking-prerender-dynamic` when reading dynamic route `params`.
